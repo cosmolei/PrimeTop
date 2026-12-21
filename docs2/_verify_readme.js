@@ -1,0 +1,10 @@
+const fs = require('fs');
+const s = fs.readFileSync('README.md', 'utf8');
+const lines = s.split(/\r?\n/);
+let count = 0;
+lines.forEach(l => { if (l.trimStart().startsWith('```')) count++; });
+console.log('README fences:', count, count % 2 === 0 ? 'BALANCED' : 'BAD');
+console.log('BOM:', fs.readFileSync('README.md')[0] === 0xEF ? 'YES' : 'no');
+console.log('batch83 logged:', s.includes('批次(八十三)'));
+console.log('CPL E2E indexed:', s.includes('端到端流程设计-对联学习完整链路 ?'));
+console.log('MLE-UI indexed:', s.includes('客户端-媒介素养与信息辨别训练页面架构与交互设计 ('));
